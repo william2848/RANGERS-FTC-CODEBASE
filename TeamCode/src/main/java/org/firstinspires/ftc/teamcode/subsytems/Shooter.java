@@ -6,6 +6,7 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 //import com.qualcomm.robotcore.hardware.Servo;
 import com.seattlesolvers.solverslib.command.Command;
 import com.seattlesolvers.solverslib.command.InstantCommand;
+import com.seattlesolvers.solverslib.command.Robot;
 import com.seattlesolvers.solverslib.command.SequentialCommandGroup;
 import com.seattlesolvers.solverslib.command.SubsystemBase;
 import com.seattlesolvers.solverslib.command.WaitCommand;
@@ -30,10 +31,11 @@ public class Shooter extends SubsystemBase {
   private boolean isOn = false;
 
     public Shooter(HardwareMap hardwareMap, Telemetry shooterTelemetry){
-        shooterExtra = new MotorEx(hardwareMap,"shooterExtra");
+        shooterExtra = new MotorEx(hardwareMap,"shooterExtra",RobotConstants.shooterConstants.TICKS_PER_SEC, RobotConstants.shooterConstants.MAX_RPM);
         rightShooter = new MotorEx(hardwareMap, "rightShooter", RobotConstants.shooterConstants.TICKS_PER_SEC, RobotConstants.shooterConstants.MAX_RPM);
         leftShooter = new MotorEx(hardwareMap, "leftShooter", RobotConstants.shooterConstants.TICKS_PER_SEC, RobotConstants.shooterConstants.MAX_RPM);
-        leftShooter.setInverted(true);
+
+        rightShooter.setInverted(true);
         shooterExtra.setInverted(true);
         shooterMotors = new MotorGroup(leftShooter, shooterExtra,rightShooter);
 
@@ -84,7 +86,9 @@ public class Shooter extends SubsystemBase {
         shooterMotors.setRunMode(Motor.RunMode.VelocityControl);
         setpoint = this.targetRPM/ (RobotConstants.shooterConstants.MAX_RPM * RobotConstants.shooterConstants.VEL_BUFFER);
     }
-    public double getTargetRPM(){return this.targetRPM;}
+
+    public double getTargetRPM(){
+        return this.targetRPM;}
     public Command stopCommand(){return new InstantCommand(this::stop);}
     public void stop(){
         shooterMotors.setRunMode(Motor.RunMode.RawPower);
@@ -95,7 +99,9 @@ public class Shooter extends SubsystemBase {
         setpoint=0;
         isOn = true;
     }
-
+    public void unJammer(){
+        setpoint = -this.targetRPM/ (RobotConstants.shooterConstants.MAX_RPM * RobotConstants.shooterConstants.VEL_BUFFER);
+    }
     public void end(){stop();}
     public double getVelocity(){return shooterMotors.getVelocity();}
     public double getLeftRPM(){ return Math.abs(leftShooter.getCorrectedVelocity()) * 60.0 / RobotConstants.shooterConstants.TICKS_PER_SEC; }

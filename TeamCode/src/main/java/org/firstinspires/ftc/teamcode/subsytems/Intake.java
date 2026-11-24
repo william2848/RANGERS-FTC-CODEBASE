@@ -10,75 +10,46 @@ import com.seattlesolvers.solverslib.hardware.motors.Motor;
 
 public class Intake extends SubsystemBase {
 
-    private enum TransitionMode { MANUAL, VELOCITY }
-
     private final Motor intake;
-    private final Motor transition;
-    private TransitionMode mode = TransitionMode.MANUAL;
-    private double transitionOutput = 0;   // raw power OR normalized velocity target
-    public Intake(HardwareMap hardwareMap){
-        intake = new Motor(hardwareMap,"intake");
-        transition = new Motor(hardwareMap, "transition");
+    private double power = 0;
 
+    public Intake(HardwareMap hardwareMap) {
+        intake = new Motor(hardwareMap, "intake");
+        intake.setRunMode(Motor.RunMode.RawPower);
         intake.setZeroPowerBehavior(FLOAT);
-        transition.setZeroPowerBehavior(FLOAT);
         register();
     }
 
-    public void setIntakeAndTransition(double intake, double transition){
-        mode = TransitionMode.MANUAL;
-        this.transition.setRunMode(Motor.RunMode.RawPower);
-        this.intake.set(-intake);
-        this.transition.set(transition);
-        transitionOutput = transition;
+    public void setIntakeOnly(double power) {
+        this.power = -power;
     }
 
-    public void setTransition(){
-        mode = TransitionMode.VELOCITY;
-        transition.setRunMode(Motor.RunMode.VelocityControl);
-        transition.setVeloCoefficients(
-                RobotConstants.intakeConstants.kP,
-                RobotConstants.intakeConstants.kI,
-                RobotConstants.intakeConstants.kD
-        );
-        transition.setFeedforwardCoefficients(
-                RobotConstants.intakeConstants.kS,
-                RobotConstants.intakeConstants.kV);
-        transitionOutput = RobotConstants.intakeConstants.TARGET_RPM_TRANS
-                / RobotConstants.intakeConstants.MAX_RPM;
+    public void stop() {
+        setIntakeOnly(0);
     }
-    public void setIntake(double intake){
-        this.intake.set(-intake);
 
-    }
-    public double getTransitionRPM(){
-        return Math.abs(transition.getCorrectedVelocity()) * 60.0 / 28;
-}
-    public void stopTransition(){
-
-        mode = TransitionMode.MANUAL;
-        transition.setRunMode(Motor.RunMode.RawPower);
-        transitionOutput = 0;
-    }
-    public void setTransitionOnly(double power){
-        mode = TransitionMode.MANUAL;
-        transition.setRunMode(Motor.RunMode.RawPower);
-        transitionOutput = power;
-    }
-    public double getTargetTransitionVel(){
-        return RobotConstants.intakeConstants.TARGET_RPM_TRANS;
+    public void outtaker(){
+        setIntakeOnly(-1);
     }
 
 
-    public Command outtake(){return new InstantCommand(()->this.setIntakeAndTransition(-1,-1));}
-    public void stop(){setIntakeAndTransition(0,0);}
+    public Command outtake() {
+        return new InstantCommand(() -> setIntakeOnly(-1), this);
+    }
 
-    public Command runIntake(double intakePower, double transitionPower){return new InstantCommand(()->setIntakeAndTransition(intakePower, -transitionPower),this);}
-    public Command stopIntake(){return new InstantCommand(this::stop,this);}
+    public Command runIntake(double intakePower) {
+        return new InstantCommand(() -> setIntakeOnly(intakePower), this);
+    }
+
+    public Command stopIntake() {
+        return new InstantCommand(this::stop, this);
+    }
+    public double getIntakePower(){
+        return this.power;
+    }
 
     @Override
     public void periodic(){
-        transition.set(transitionOutput);
+        intake.set(power);
     }
-
 }

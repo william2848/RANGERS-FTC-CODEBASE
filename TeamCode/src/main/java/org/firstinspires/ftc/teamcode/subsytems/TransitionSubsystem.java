@@ -17,20 +17,24 @@ public class TransitionSubsystem extends SubsystemBase {
     public TransitionSubsystem(HardwareMap hardwareMap){
         servoLeft = new CRServoEx(hardwareMap,"servoLeft");
         servoRight = new CRServoEx(hardwareMap,"servoRight");
-        servoRight.setInverted(true);
-        servoGroup = new CRServoGroup(servoLeft,servoRight);
+        servoLeft.setInverted(true);
+        this.servoGroup = new CRServoGroup(servoLeft,servoRight);
 
 
     }
     public void setTransitionServo(double power){
         this.power = power;
     }
+    public void outtakeTransition(double power){
+        this.power = -power;
+    }
+
     public void stop(){
         this.power = 0;
     }
 
     @Override
     public void periodic(){
-        servoGroup.set(power);
+        servoGroup.set(this.power);
     }
 }

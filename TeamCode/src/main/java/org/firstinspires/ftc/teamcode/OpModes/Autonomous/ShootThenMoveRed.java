@@ -47,9 +47,9 @@ public class ShootThenMoveRed extends OpMode {
         return sequential(
                 instant(() -> shooter.shoot(0)),
                 waitMs(6000),
-                instant(() ->intake.setIntakeAndTransition(0,1)),
+                instant(() ->intake.setIntakeOnly(0)),
                 waitMs(1500),
-                instant(() -> intake.setIntakeAndTransition(1,1)),
+                instant(() -> intake.setIntakeOnly(1)),
                 waitMs(2000),
                 instant(() -> shooter.stopWithoutIdle()),
                 instant(() -> shooter.stopIdle(false)),//eStop

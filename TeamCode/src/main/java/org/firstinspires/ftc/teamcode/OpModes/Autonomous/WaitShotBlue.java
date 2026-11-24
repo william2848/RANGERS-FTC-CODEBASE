@@ -19,7 +19,6 @@ import com.pedropathing.ivy.Scheduler;
 import static com.pedropathing.ivy.Scheduler.schedule;
 import static com.pedropathing.ivy.commands.Commands.instant;
 import static com.pedropathing.ivy.commands.Commands.waitMs;
-import static com.pedropathing.ivy.groups.Groups.parallel;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 
@@ -47,9 +46,8 @@ public class WaitShotBlue extends OpMode {
         return sequential(
                 instant(() -> shooter.shoot(0)),
                 waitMs(6000),
-                instant(() ->intake.setIntakeAndTransition(0,1)),
                 waitMs(1500),
-                instant(() -> intake.setIntakeAndTransition(1,1)),
+                instant(() -> intake.setIntakeOnly(1)),
                 waitMs(2000),
                 instant(() -> shooter.stopWithoutIdle()),
                 instant(() -> shooter.stopIdle(false)),//eStop

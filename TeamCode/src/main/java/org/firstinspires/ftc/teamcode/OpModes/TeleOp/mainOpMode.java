@@ -47,15 +47,31 @@ public class mainOpMode extends CommandOpMode {
 
 
         driver.getGamepadButton(GamepadKeys.Button.LEFT_BUMPER)
-                .whenPressed(new InstantCommand(() -> intake.setIntakeAndTransition(0.8, -1)))
-                .whenReleased(new InstantCommand(() -> intake.stop()));
+                .whenPressed(new InstantCommand(() -> intake.setIntakeOnly(0.8)).alongWith(new InstantCommand(() -> tsub.outtakeTransition(1))))
+                .whenReleased(new InstantCommand(() -> intake.stop()).alongWith(new InstantCommand(()-> tsub.stop())));
 
         driver.getGamepadButton(GamepadKeys.Button.DPAD_UP)
-                        .whenPressed(new InstantCommand(() -> tsub.setTransitionServo(RobotConstants.intakeConstants.transitionPower)))
+                        .whenPressed(new InstantCommand(() -> tsub.setTransitionServo(1)))
                         .whenReleased(new InstantCommand(() -> tsub.stop()));
 
 
-        driver.getGamepadButton(GamepadKeys.Button.DPAD_DOWN).whenPressed(intake.outtake()).whenReleased(new InstantCommand(intake::stop));
+        operator.getGamepadButton(GamepadKeys.Button.DPAD_DOWN)
+                .whenPressed(new InstantCommand(()->intake.outtaker()).alongWith(new InstantCommand(() -> tsub.outtakeTransition(1))))
+                .whenReleased(new InstantCommand(() -> intake.stop()).alongWith(new InstantCommand(()-> tsub.stop())));
+
+        operator.getGamepadButton(GamepadKeys.Button.DPAD_LEFT)
+                        .whenPressed(new InstantCommand(() -> tsub.outtakeTransition(1)))
+                         .whenReleased(new InstantCommand(() -> tsub.stop()));
+
+        operator.getGamepadButton(GamepadKeys.Button.A)
+                        .whenPressed(new InstantCommand(() -> shooter.unJammer()))
+                        .whenReleased(new InstantCommand(() -> shooter.stop()));
+
+//        operator.getGamepadButton(GamepadKeys.Button.B/*TOTAL FIXER*/)
+//                        .whenPressed(new InstantCommand(() -> intake.outtake()))
+//                        .and(new InstantCommand(() ->tsub.outtakeTransition(1))
+//                        .andThen(new InstantCommand(() -> shooter.unJammer())),
+//                                .whenReleased(new InstantCommand
 
        driver.getGamepadButton(GamepadKeys.Button.DPAD_RIGHT)
                .toggleWhenPressed(new InstantCommand(()-> flowerMech.down()),new InstantCommand(() -> flowerMech.setToSto()));
@@ -95,8 +111,8 @@ public class mainOpMode extends CommandOpMode {
 
 
         driver.getGamepadButton(GamepadKeys.Button.RIGHT_BUMPER)
-                .whenPressed(new InstantCommand(()->{shooter.shoot(this.shotType);}))
-                .whenReleased(new InstantCommand(shooter::end));
+                .whenPressed(new InstantCommand(()-> shooter.shoot(RobotConstants.shooterConstants.TARGET_RPM)))
+                .whenReleased(new InstantCommand(() -> shooter.stop()));
 
 
     }
@@ -129,8 +145,8 @@ public class mainOpMode extends CommandOpMode {
         telemetry.addData("Target RPM", this.shotType);
         telemetry.addData("Left RPM", shooter.getLeftRPM());
         telemetry.addData("Current Servo Position", flowerMech.getPosition());
-        telemetry.addData("Target Transition",intake.getTargetTransitionVel());
-        telemetry.addData("Current Transition", intake.getTransitionRPM());
+        telemetry.addData("Current Intake Power:", intake.getIntakePower());
+
 
         telemetry.update();
     }
