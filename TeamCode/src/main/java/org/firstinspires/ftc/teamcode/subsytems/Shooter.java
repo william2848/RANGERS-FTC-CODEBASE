@@ -30,10 +30,10 @@ public class Shooter extends SubsystemBase {
   private boolean isOn = false;
 
     public Shooter(HardwareMap hardwareMap, Telemetry shooterTelemetry){
-        shooterExtra = new MotorEx(hardwareMap,"shooterExtra");
+        shooterExtra = new MotorEx(hardwareMap,"shooterExtra",RobotConstants.shooterConstants.TICKS_PER_SEC, RobotConstants.shooterConstants.MAX_RPM);
         rightShooter = new MotorEx(hardwareMap, "rightShooter", RobotConstants.shooterConstants.TICKS_PER_SEC, RobotConstants.shooterConstants.MAX_RPM);
         leftShooter = new MotorEx(hardwareMap, "leftShooter", RobotConstants.shooterConstants.TICKS_PER_SEC, RobotConstants.shooterConstants.MAX_RPM);
-        leftShooter.setInverted(true);
+        rightShooter.setInverted(true);
         shooterExtra.setInverted(true);
         shooterMotors = new MotorGroup(leftShooter, shooterExtra,rightShooter);
 
@@ -45,10 +45,10 @@ public class Shooter extends SubsystemBase {
         register();
     }
     public Shooter(HardwareMap hardwareMap){
-        shooterExtra = new MotorEx(hardwareMap,"shooterExtra");
+        shooterExtra = new MotorEx(hardwareMap,"shooterExtra",RobotConstants.shooterConstants.TICKS_PER_SEC, RobotConstants.shooterConstants.MAX_RPM);
         rightShooter = new MotorEx(hardwareMap, "rightShooter", RobotConstants.shooterConstants.TICKS_PER_SEC, RobotConstants.shooterConstants.MAX_RPM);
         leftShooter = new MotorEx(hardwareMap, "leftShooter", RobotConstants.shooterConstants.TICKS_PER_SEC, RobotConstants.shooterConstants.MAX_RPM);
-        shooterMotors = new MotorGroup(leftShooter.setInverted(true), rightShooter,shooterExtra.setInverted(true));
+        shooterMotors = new MotorGroup(leftShooter, rightShooter.setInverted(true),shooterExtra.setInverted(true));
         leftShooter.setBuffer(RobotConstants.shooterConstants.VEL_BUFFER);
         shooterMotors.setVeloCoefficients(RobotConstants.shooterConstants.kP, RobotConstants.shooterConstants.kI, RobotConstants.shooterConstants.kD);//Set PID Value
         shooterMotors.setFeedforwardCoefficients(RobotConstants.shooterConstants.kS, RobotConstants.shooterConstants.kV);
@@ -95,6 +95,9 @@ public class Shooter extends SubsystemBase {
         setpoint=0;
         isOn = true;
     }
+    public void unJammer(){
+        setpoint = -this.targetRPM/ (RobotConstants.shooterConstants.MAX_RPM * RobotConstants.shooterConstants.VEL_BUFFER);
+    }
 
     public void end(){stop();}
     public double getVelocity(){return shooterMotors.getVelocity();}
@@ -104,7 +107,7 @@ public class Shooter extends SubsystemBase {
 
 
     public boolean isAtSpeed(){
-        return this.targetRPM > 0 && getLeftRPM() >= this.targetRPM * .95;
+        return this.targetRPM > 0 && getLeftRPM() >= this.targetRPM * .98;
     }
 
 

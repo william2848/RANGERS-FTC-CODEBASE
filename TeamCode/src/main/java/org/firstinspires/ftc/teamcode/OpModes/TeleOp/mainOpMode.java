@@ -53,7 +53,15 @@ public class mainOpMode extends CommandOpMode {
                 .whenPressed(new InstantCommand(() -> intake.setIntakeAndTransition(0.8, -1)))
                 .whenReleased(new InstantCommand(() -> intake.stop()));
 
-        driver.getGamepadButton(assignment.OUTTAKE).whenPressed(intake.outtake()).whenReleased(new InstantCommand(intake::stop));
+        operator.getGamepadButton(assignment.OUTTAKE).whenPressed(intake.outtake()).whenReleased(new InstantCommand(intake::stop));
+
+        operator.getGamepadButton(assignment.REVERSETRANSITION)
+                .whenPressed(new InstantCommand(() -> intake.setTransitionOnly(-1)))
+                .whenReleased(new InstantCommand(() -> intake.stopTransition()));
+
+        operator.getGamepadButton(assignment.UNJAM)
+                .whenPressed(new InstantCommand(() -> shooter.unJammer()))
+                .whenReleased(new InstantCommand(() -> shooter.stop()));
 
        driver.getGamepadButton(assignment.FLOWER)
                .toggleWhenPressed(new InstantCommand(()-> flowerMech.down()),new InstantCommand(() -> flowerMech.setToSto()));

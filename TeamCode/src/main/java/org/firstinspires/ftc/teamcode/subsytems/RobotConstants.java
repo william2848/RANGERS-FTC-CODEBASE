@@ -13,7 +13,7 @@ public class RobotConstants {
         public static final double ONE_SHOT_RPM = 1100;
         public static final double VEL_BUFFER = 0.9;
         public static double TARGET_RPM = 1150;
-        public static double IDLE_POWER = 0.5;
+        public static double IDLE_POWER = 0.0;
 
         //velocity is desired rpm * 28 / 60 = ticks/second;
         public static final double TICKS_PER_SEC = 28;
@@ -23,7 +23,7 @@ public class RobotConstants {
         public static  double kI = 0;
         public static  double kD = 0;
         public static  double kS = 0;
-        public static  double kV = 4;//5
+        public static  double kV = 3;//5
 
     }
 
@@ -53,8 +53,8 @@ public class RobotConstants {
     }
     public static class gamepadAssignments{
         //I can't keep track of what button is assigned to what so I'll just make them actual variables;
+        //Driver Keybinds:
         public final GamepadKeys.Button INTAKE = GamepadKeys.Button.LEFT_BUMPER;
-        public final GamepadKeys.Button OUTTAKE = GamepadKeys.Button.DPAD_DOWN;
         public final GamepadKeys.Button FLOWER = GamepadKeys.Button.DPAD_RIGHT;
         public final GamepadKeys.Button THREESHOT = GamepadKeys.Button.Y;
         public final GamepadKeys.Button TWOSHOT = GamepadKeys.Button.X;
@@ -62,6 +62,10 @@ public class RobotConstants {
         public final GamepadKeys.Button TRANSITION = GamepadKeys.Button.DPAD_UP;
         public final GamepadKeys.Button SPOOLSHOOTER = GamepadKeys.Button.RIGHT_BUMPER;
         public final GamepadKeys.Button AUTOALIGN = GamepadKeys.Button.A;
+        //Operator Keybinds:
+        public final GamepadKeys.Button OUTTAKE = GamepadKeys.Button.DPAD_DOWN;
+        public final GamepadKeys.Button REVERSETRANSITION = GamepadKeys.Button.DPAD_LEFT;
+        public final GamepadKeys.Button UNJAM = GamepadKeys.Button.A;
 
 
     }
