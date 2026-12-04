@@ -69,10 +69,6 @@ public class GardenBlue extends OpMode {
     }
 
 
-
-
-
-
     private Command shootStationary(){
         return sequential(
                 instant(() -> shooter.shoot()),
