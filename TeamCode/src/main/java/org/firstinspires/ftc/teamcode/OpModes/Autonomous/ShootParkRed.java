@@ -30,15 +30,15 @@ public class ShootParkRed extends OpMode {
 
     private Follower follower;
     private final PoseFactory p = PoseFactory.degrees();
-    private final Pose startPose = p.of(58.2, 9.7, 90);
-    private final Pose shootPose = p.of(56.45, 23.7, 90);
-    private final Pose controlPose = p.of(22, 36, 90);
-    private final Pose park = p.of(9.5, 103, 90);
+    private final Pose startPose = p.of(58.2, 9.7, 270);
+    private final Pose shootPose = p.of(56.45, 23.7, 270);
+    private final Pose controlPose = p.of(22, 36, 270);
+    private final Pose park = p.of(6, 103, 270);
 
 
 
     private Path shoot(){
-         return line(startPose, shootPose).linear(startPose,shootPose);
+        return line(startPose, shootPose).linear(startPose,shootPose);
     }
 
     private Path park() {
@@ -47,6 +47,7 @@ public class ShootParkRed extends OpMode {
 
     private Command shootStationary(){
         return sequential(
+
                 instant(() -> shooter.shoot()),
                 waitMs(3000),
                 instant(() -> intake.runIntake()),

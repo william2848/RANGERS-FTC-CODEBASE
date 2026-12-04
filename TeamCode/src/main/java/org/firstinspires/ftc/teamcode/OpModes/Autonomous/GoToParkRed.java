@@ -2,6 +2,8 @@ package org.firstinspires.ftc.teamcode.OpModes.Autonomous;
 
 import static com.pedropathing.api.Paths.curve;
 import static com.pedropathing.ivy.Scheduler.schedule;
+import static com.pedropathing.ivy.commands.Commands.instant;
+import static com.pedropathing.ivy.commands.Commands.waitMs;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 
@@ -27,16 +29,25 @@ public class GoToParkRed extends OpMode {
     private Follower follower;
     private final PoseFactory p = PoseFactory.degrees();
     private final Pose startPose = p.of(58.2, 9.7, 90);
-    private final Pose controlPose = p.of(22, 36, 0);
+    private final Pose controlPose = p.of(22, 36, 90);
     private final Pose park = p.of(6, 103, 90);
 
 
     private Path park() {
         return curve(startPose, controlPose, park).linear(startPose, park);
     }
-
+    private Command shootStationary(){
+        return sequential(
+                instant(() -> shooter.shoot()),
+                waitMs(2000),
+                instant(() -> intake.runIntake()),
+                waitMs(3000),
+                instant(() -> shooter.idle()),
+                instant(() -> intake.stopIntake()));
+    }
     private Command autoRoutine() {
         return sequential(
+                shootStationary(),
                 follow(follower, park())
         );
     }
