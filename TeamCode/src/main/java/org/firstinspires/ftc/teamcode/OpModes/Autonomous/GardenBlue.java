@@ -39,7 +39,7 @@ public class GardenBlue extends OpMode {
     private final Pose controlPose4 = p.of(117.66, 40.58, 90);
     private final Pose Pose5 = p.of(111.19, 31.65, 90);
     private final Pose Pose6 = p.of(124, 74.6, 90);
-    private final Pose pose7 = p.of(134.61, 39.87, 90);
+    private final Pose pose7 = p.of(134.61, 39.87, 270);
 
 
 

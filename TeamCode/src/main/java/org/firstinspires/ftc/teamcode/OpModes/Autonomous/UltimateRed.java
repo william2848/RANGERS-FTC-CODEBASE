@@ -43,7 +43,7 @@ public class UltimateRed extends OpMode {
     private final Pose pose8 = p.of(57.71,129.61,270);
     private final Pose pose9 = p.of(30.31,109.85,270);
     private final Pose pose10 = p.of(17.5,66.9,270);
-    private final Pose pose11 = p.of(6.89,101.63,270);
+    private final Pose pose11 = p.of(6.89,101.63,90);
 
 
 

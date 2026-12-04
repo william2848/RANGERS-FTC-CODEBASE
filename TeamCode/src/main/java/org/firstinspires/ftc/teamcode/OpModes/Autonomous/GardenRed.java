@@ -39,7 +39,7 @@ public class GardenRed extends OpMode {
     private final Pose controlPose4 = p.of(23.84,100.92,270);
     private final Pose Pose5 = p.of(30.31,109.85,270);
     private final Pose Pose6 = p.of(17.5,66.9,270);
-    private final Pose pose7 = p.of(6.89,101.63,270);
+    private final Pose pose7 = p.of(6.89,101.63,90);
 
 
 

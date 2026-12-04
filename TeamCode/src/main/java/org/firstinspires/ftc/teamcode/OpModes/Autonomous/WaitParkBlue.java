@@ -32,7 +32,7 @@ public class WaitParkBlue extends OpMode {
     private final PoseFactory p = PoseFactory.degrees();
     private final Pose startPose = p.of(81.7, 10.3, 90);
     private final Pose Pose1 = p.of(81.86, 24.19, 90);
-    private final Pose Pose2 = p.of(135.43, 24.59, 90);
+    private final Pose Pose2 = p.of(135.43, 24.59, 270);
 
 
 
