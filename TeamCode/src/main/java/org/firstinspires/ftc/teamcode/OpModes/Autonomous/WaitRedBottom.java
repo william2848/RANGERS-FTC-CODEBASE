@@ -34,7 +34,7 @@ public class WaitRedBottom extends OpMode {
     private final Pose Pose1 = p.of(60.79, 100.45, 270);
     private final Pose ControlPose = p.of(32.67,109.47,270);
 
-    private final Pose Pose2 = p.of(6.72,99.06,270);
+    private final Pose Pose2 = p.of(6.72,99.06,90);
 
 
 

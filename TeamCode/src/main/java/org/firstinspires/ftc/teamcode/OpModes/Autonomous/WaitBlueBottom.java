@@ -33,7 +33,7 @@ public class WaitBlueBottom extends OpMode {
     private final Pose startPose = p.of(81.2, 8.4, 90);
     private final Pose Pose1 = p.of(80.71, 41.05, 90);
     private final Pose ControlPose = p.of(108.83, 32.03, 90);
-    private final Pose Pose2 = p.of(134.78, 42.44, 90);
+    private final Pose Pose2 = p.of(134.78, 42.44, 270);
 
 
 

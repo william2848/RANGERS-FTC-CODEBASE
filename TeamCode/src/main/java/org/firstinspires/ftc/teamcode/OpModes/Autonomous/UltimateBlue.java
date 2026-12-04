@@ -43,7 +43,7 @@ public class UltimateBlue extends OpMode {
     private final Pose pose8 = p.of(83.79, 11.89, 90);
     private final Pose pose9 = p.of(111.19, 31.65, 90);
     private final Pose pose10 = p.of(124, 74.6, 90);
-    private final Pose pose11 = p.of(134.61, 39.87, 90);
+    private final Pose pose11 = p.of(134.61, 39.87, 270);
 
 
 
