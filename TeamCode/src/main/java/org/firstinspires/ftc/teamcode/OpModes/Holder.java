@@ -15,4 +15,9 @@ public class Holder {
     }
     @Getter @Setter private static Alliance alliance = Alliance.NONE;
     @Getter @Setter private static Pose pos = new Pose(0,0,0);
+
+
+    public static double headingOffset(){
+        return alliance == Alliance.RED ? 0 : Math.PI;
+    }
 }
