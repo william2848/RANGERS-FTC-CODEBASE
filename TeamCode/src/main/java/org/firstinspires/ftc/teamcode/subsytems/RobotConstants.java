@@ -20,11 +20,11 @@ public class RobotConstants {
         public static double MAXVel = TICKS_PER_SEC * MAX_RPM / 60.0;
 
 
-        public static  double kP = 22.5;
+        public static  double kP = 0.045;
         public static  double kI = 0;
         public static  double kD = 0;
-        public static  double kS = 780;
-        public static  double kV = 1.27;
+        public static  double kS = 3.345;
+        public static  double kV = 0.00254;
 
     }
 
