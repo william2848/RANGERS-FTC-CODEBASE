@@ -1,19 +1,18 @@
-package org.firstinspires.ftc.teamcode.OpModes;
+package org.firstinspires.ftc.teamcode.OpModes.TeleOp;
 
 import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.seattlesolvers.solverslib.command.CommandOpMode;
-import com.seattlesolvers.solverslib.command.CommandScheduler;
 import com.seattlesolvers.solverslib.command.InstantCommand;
 import com.seattlesolvers.solverslib.command.RunCommand;
 import com.seattlesolvers.solverslib.command.WaitCommand;
-import com.seattlesolvers.solverslib.command.button.GamepadButton;
 import com.seattlesolvers.solverslib.command.button.Trigger;
 import com.seattlesolvers.solverslib.gamepad.GamepadEx;
 import com.seattlesolvers.solverslib.gamepad.GamepadKeys;
 
 import static org.firstinspires.ftc.teamcode.OpModes.Holder.*;
 
+import org.firstinspires.ftc.teamcode.OpModes.Holder;
 import org.firstinspires.ftc.teamcode.subsytems.DriveBase;
 import org.firstinspires.ftc.teamcode.subsytems.Flower;
 import org.firstinspires.ftc.teamcode.subsytems.Intake;
@@ -85,7 +84,7 @@ public class mainOpMode extends CommandOpMode {
         driver.getGamepadButton(GamepadKeys.Button.DPAD_UP)
                 .whenPressed(()->driveBase.setHeading(0));
 
-
+        waitForStart();
     }
 
 
@@ -103,9 +102,9 @@ public class mainOpMode extends CommandOpMode {
             }
 
             if (Holder.getAlliance() == Alliance.BLUE) {
-                driveBase.setHeading(90);
-            } else {
                 driveBase.setHeading(270);
+            } else {
+                driveBase.setHeading(90);
             }
 
             telemetry.addData("Alliance", Holder.getAlliance());
@@ -136,6 +135,9 @@ public class mainOpMode extends CommandOpMode {
         telemetry.addData("Flower Locked", flowerLocked);
 
         driveBase.setTargetTx(vision.getTargetTx());
+        shooter.setTY(vision.getTargetTy());
+        //comment out if something happen with vision
+        shooter.setTYAdjust(vision.isValid());
 
 
 

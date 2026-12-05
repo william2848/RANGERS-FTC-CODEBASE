@@ -11,6 +11,8 @@ import com.seattlesolvers.solverslib.hardware.motors.MotorEx;
 import com.seattlesolvers.solverslib.hardware.motors.MotorGroup;
 import com.seattlesolvers.solverslib.hardware.servos.ServoEx;
 
+import lombok.Setter;
+
 public class Shooter extends SubsystemBase {
 
     private DcMotorEx flyWheel;
@@ -20,6 +22,12 @@ public class Shooter extends SubsystemBase {
     private boolean isOpen = false;
     private double setVelocity = 0;      // one target for both wheels
     private double targetDist = 3.33;
+
+
+    @Setter private boolean tYAdjust = false;
+    private double kY = .85;
+
+    @Setter private double tY = 0;
 
 
 
@@ -52,7 +60,7 @@ public class Shooter extends SubsystemBase {
     private void startShoot() {
         // Tell the hive the target speed (ticks/sec). The hub's PIDF does the rest.
         flyWheel.setVelocity(setVelocity);
-        topRoller.setVelocity(setVelocity);
+        topRoller.setVelocity(setVelocity +(tYAdjust ? (tY * kY+40) : 0));
     }
     public boolean readyToShoot() {
         return Math.abs(topRoller.getVelocity() - setVelocity) < 30

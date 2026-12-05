@@ -16,6 +16,9 @@ public class Vision extends SubsystemBase{
         private Limelight3A limelight;
 
         @Getter private double targetTx = 0;
+        @Getter private double targetTy = 0;
+
+        @Getter private boolean isValid = false;
 
         private double tagCount = 0;
 
@@ -29,15 +32,17 @@ public class Vision extends SubsystemBase{
 
         public void periodic(){
            result = limelight.getLatestResult();
-
+            isValid = result.isValid() && result!=null;
 
            if (result.isValid() && result !=null){
                targetTx = result.getTx();
+               targetTy = result.getTy();
                List<LLResultTypes.FiducialResult> tags = result.getFiducialResults();
                tagCount = tags.size();
            } else{
                tagCount = 0;
                targetTx = 0;
+               targetTy = 0;
            }
 
            RobotLog.dd("Tx","" + targetTx);

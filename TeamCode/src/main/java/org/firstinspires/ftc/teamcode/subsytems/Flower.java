@@ -7,7 +7,7 @@ import com.seattlesolvers.solverslib.command.Commands;
 import com.seattlesolvers.solverslib.command.SubsystemBase;
 import com.seattlesolvers.solverslib.hardware.servos.ServoEx;
 
-public class Flower extends SubsystemBase {
+public class    Flower extends SubsystemBase {
 
     private ServoEx leftFlip;
     private ServoEx rightFlip;
