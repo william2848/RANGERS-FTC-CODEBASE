@@ -104,6 +104,8 @@ public class WaitRedBottom extends OpMode {
     public void loop() {
         follower.update();
         Scheduler.execute();
+        shooter.periodic();
+        intake.periodic();
     }
 
 

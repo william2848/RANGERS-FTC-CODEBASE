@@ -120,6 +120,11 @@ public class DriveBase extends SubsystemBase {
     public Command idle(){
         return Commands.runOnce(()->{},this);
     }
+    public Command driveForward(double power, long millis) {
+        return new RunCommand(() -> robotOrientedManual(power, 0, 0), this)
+                .withTimeout(millis)
+                .andThen(Commands.runOnce(() -> robotOrientedManual(0, 0, 0), this));
+    }
 
 
 }

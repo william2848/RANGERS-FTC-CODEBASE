@@ -100,6 +100,8 @@ public class WaitParkBlue extends OpMode {
     public void loop() {
         follower.update();
         Scheduler.execute();
+        shooter.periodic();
+        intake.periodic();
     }
 
 

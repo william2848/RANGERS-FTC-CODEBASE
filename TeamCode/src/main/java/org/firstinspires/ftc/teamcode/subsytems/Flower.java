@@ -27,7 +27,7 @@ public class Flower extends SubsystemBase {
     }
 
     public Command flippedDown() {
-        return Commands.runOnce(() -> setFlippers(0.0), this);
+        return Commands.runOnce(() -> setFlippers(0.05), this);
     }
     public double getLeftPosition() {
         return leftFlip.getRawPosition();

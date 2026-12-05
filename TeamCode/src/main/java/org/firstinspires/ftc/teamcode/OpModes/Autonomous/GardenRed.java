@@ -98,12 +98,13 @@ public class GardenRed extends OpMode {
     private Command autoRoutine() {
         return sequential(
                 waitMs(1000),
-                shootStationary(),
+                //shootStationary(),
                 follow(follower, first()),
                 follow(follower, second()),
-                intakeToGarden(),
+                follow(follower,third()),
+                //intakeToGarden(),
                 follow(follower, fourth()),
-                shootStationary(),
+                //shootStationary(),
                 follow(follower, fifth()),
                 follow(follower, sixth()),
                 follow(follower, seventh())
@@ -134,6 +135,8 @@ public class GardenRed extends OpMode {
     public void loop() {
         follower.update();
         Scheduler.execute();
+        shooter.periodic();
+        intake.periodic();
     }
 
 

@@ -101,6 +101,8 @@ public class WaitParkRed extends OpMode {
     public void loop() {
         follower.update();
         Scheduler.execute();
+        shooter.periodic();
+        intake.periodic();
     }
 
 

@@ -28,13 +28,15 @@ public class GoToParkRed extends OpMode {
 
     private Follower follower;
     private final PoseFactory p = PoseFactory.degrees();
-    private final Pose startPose = p.of(58.2, 9.7, 90);
-    private final Pose controlPose = p.of(22, 36, 90);
-    private final Pose park = p.of(6, 103, 90);
+    private final Pose startPose = p.of(60,9,90);
+
+    private final Pose park = p.of(9.6,97.33,90);
+    private final Pose parkControlPose = p.of(26.31,34.22,90);
+
 
 
     private Path park() {
-        return curve(startPose, controlPose, park).linear(startPose, park);
+        return curve(startPose, parkControlPose, park).linear(startPose, park);
     }
     private Command shootStationary(){
         return sequential(
@@ -47,7 +49,7 @@ public class GoToParkRed extends OpMode {
     }
     private Command autoRoutine() {
         return sequential(
-                shootStationary(),
+                //shootStationary(),
                 follow(follower, park())
         );
     }
@@ -76,6 +78,8 @@ public class GoToParkRed extends OpMode {
     public void loop() {
         follower.update();
         Scheduler.execute();
+        shooter.periodic();
+        intake.periodic();
     }
 
 
