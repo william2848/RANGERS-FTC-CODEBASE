@@ -14,7 +14,6 @@ public class Limelight extends SubsystemBase {
     public Limelight(HardwareMap hardwareMap) {
         limelight = hardwareMap.get(Limelight3A.class, "limelight");
         limelight.start();
-        register();
     }
 
     public void update() {

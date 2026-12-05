@@ -9,21 +9,22 @@ public class RobotConstants {
     @Config
     public static class shooterConstants {
         public static final double MAX_RPM = 6000;
-        public static final double TWO_SHOT_RPM = 1125;
+        public static final double TWO_SHOT_RPM = 1220;
         public static final double ONE_SHOT_RPM = 1100;
         public static final double VEL_BUFFER = 0.9;
-        public static double TARGET_RPM = 1150;
+        public static double TARGET_RPM = 1220;
         public static double IDLE_POWER = 0.0;
 
         //velocity is desired rpm * 28 / 60 = ticks/second;
         public static final double TICKS_PER_SEC = 28;
         public static double MAXVel = TICKS_PER_SEC * MAX_RPM / 60.0;
 
-        public static  double kP = 45;
+
+        public static  double kP = 22.5;
         public static  double kI = 0;
         public static  double kD = 0;
-        public static  double kS = 0;
-        public static  double kV = 3;//5
+        public static  double kS = 780;
+        public static  double kV = 1.27;
 
     }
 

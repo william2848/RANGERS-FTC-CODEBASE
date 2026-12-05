@@ -28,7 +28,7 @@ public class mainOpMode extends CommandOpMode {
     private Intake intake;
     private Lightbar lightbar;
     private FlowerMech flowerMech;
-    private Limelight limelight3A;
+    //private Limelight limelight3A;
     private RobotConstants.gamepadAssignments assignment;
     private double shotType;
 
@@ -40,7 +40,7 @@ public class mainOpMode extends CommandOpMode {
         intake = new Intake(hardwareMap);
         shooter = new Shooter(hardwareMap, telemetry);
         lightbar = new Lightbar(hardwareMap,shooter);
-        limelight3A = new Limelight(hardwareMap);
+        //limelight3A = new Limelight(hardwareMap);
         operator = new GamepadEx(gamepad2);
         driver = new GamepadEx(gamepad1);
         driveBase = new DriveBase(hardwareMap);
@@ -105,13 +105,13 @@ public class mainOpMode extends CommandOpMode {
         driver.getGamepadButton(assignment.SPOOLSHOOTER)
                 .whenPressed(new InstantCommand(()->{shooter.shoot(this.shotType);}))
                 .whenReleased(new InstantCommand(shooter::end));
-        driver.getGamepadButton(assignment.AUTOALIGN).whenPressed(
-                new ConditionalCommand(
-                        new RunCommand(()->driveBase.manual(driver.getLeftY(),driver.getLeftX(),limelight3A.autoAlign()),driveBase,limelight3A)
-                                .interruptOn(()->limelight3A.getTx()==null||limelight3A.getTx()<RobotConstants.limelightConstants.buffer && limelight3A.getTx()>-RobotConstants.limelightConstants.buffer)
-                                .interruptOn(()->driver.getRightX()>0.1),
-                        new InstantCommand(),
-                        ()->limelight3A.getTx()!=null));
+//        driver.getGamepadButton(assignment.AUTOALIGN).whenPressed(
+//                new ConditionalCommand(
+//                        new RunCommand(()->driveBase.manual(driver.getLeftY(),driver.getLeftX(),limelight3A.autoAlign()),driveBase,limelight3A)
+//                                .interruptOn(()->limelight3A.getTx()==null||limelight3A.getTx()<RobotConstants.limelightConstants.buffer && limelight3A.getTx()>-RobotConstants.limelightConstants.buffer)
+//                                .interruptOn(()->driver.getRightX()>0.1),
+//                        new InstantCommand(),
+//                        ()->limelight3A.getTx()!=null));
         //driver.getGamepadButton(assignment.AUTOALIGN).whenPressed(driveBase.align(limelight3A));
     }
     @Override
