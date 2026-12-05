@@ -33,7 +33,10 @@ public class OneTipLeave extends LinearOpMode {
                         new WaitCommand(3000),
                         intake.stopIntake(),
                         shooter.idle(),
-                        driveBase.driveForward(0.5,1000)
+                        driveBase.driveFor(0,0.5,1750),
+                        driveBase.driveFor(0.5, 0, 2000),
+                        driveBase.driveFor(0,0.5,750),
+                        driveBase.driveFor(0.2,0,750)
                 )
         );
 
