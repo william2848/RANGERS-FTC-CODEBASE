@@ -10,9 +10,9 @@ public class RobotConstants {
     public static class shooterConstants {
         public static final double MAX_RPM = 6000;
         public static final double TWO_SHOT_RPM = 1220;
-        public static final double ONE_SHOT_RPM = 1100;
+        public static final double ONE_SHOT_RPM = 1050;//1100
         public static final double VEL_BUFFER = 0.9;
-        public static double TARGET_RPM = 1220;
+        public static double TARGET_RPM = 1200;
         public static double IDLE_POWER = 0.0;
 
         //velocity is desired rpm * 28 / 60 = ticks/second;
